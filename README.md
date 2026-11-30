@@ -52,6 +52,9 @@ The application enables users to upload documents and interact with an AI assist
 10. Generate an answer using Ollama.
 11. Return the answer and source references.
 
+## Sonar Cloud Integration
+Project's Sonar Cloud link : https://sonarcloud.io/project/overview?id=prtkcse_enterprise-ai-knowledge-assistant 
+
 ## Prerequisites
 
 - Java 21
