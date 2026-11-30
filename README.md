@@ -53,7 +53,12 @@ The application enables users to upload documents and interact with an AI assist
 11. Return the answer and source references.
 
 ## Sonar Cloud Integration
-Project's Sonar Cloud link : https://sonarcloud.io/project/overview?id=prtkcse_enterprise-ai-knowledge-assistant 
+Project's Sonar Cloud link : https://sonarcloud.io/project/overview?id=prtkcse_enterprise-ai-knowledge-assistant
+
+Project's Sonar Cloud Dashboard Screenshot
+
+<img width="873" height="467" alt="image" src="https://github.com/user-attachments/assets/cbd13159-e9b8-4b98-ae1e-8e03156f5aa1" />
+
 
 ## Prerequisites
 
