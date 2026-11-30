@@ -1,0 +1,54 @@
+services:
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: knowledge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: knowledge_db
+      POSTGRES_USER: knowledge_user
+      POSTGRES_PASSWORD: knowledge_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledge_user -d knowledge_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: knowledge-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  knowledge-assistant:
+    image: enterprise-ai-knowledge-assistant:1.0.0
+    container_name: knowledge-assistant
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/knowledge_db
+      SPRING_DATASOURCE_USERNAME: knowledge_user
+      SPRING_DATASOURCE_PASSWORD: knowledge_password
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+      APP_STORAGE_UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploaded_documents:/app/uploads
+
+volumes:
+  postgres_data:
+  ollama_data:
+  uploaded_documents:
